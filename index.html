@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Produção Top Sorvetes</title><meta name="theme-color" content="#0b6e4f">
+<link rel="icon" href="icon-192.png"><link rel="shortcut icon" href="icon-192.png"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="icon-192.png">
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial;background:#f2f4f3;color:#111;padding:14px;padding-bottom:40px}
+header{text-align:center;padding:10px 0}h1{margin:0;font-size:30px;color:#0b6e4f}.card{background:#fff;border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.big{width:100%;padding:18px;font-size:20px;font-weight:800;border:0;border-radius:12px;cursor:pointer;color:#fff}.green{background:#0b9d5c}.blue{background:#1d6fd1}.grey{background:#e9ecef;color:#111}
+.row{display:flex;gap:8px;margin:8px 0}.row button{flex:1;padding:14px;border-radius:10px;border:0;font-weight:700;cursor:pointer}
+.step{border:1px solid #e5e5e5;border-radius:10px;padding:12px;margin:8px 0;background:#fbfbfb}.done{opacity:.55;text-decoration:line-through}
+input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #ccc;font-size:16px}.small{font-size:13px;color:#666}.hidden{display:none}
+.badge{display:inline-block;background:#ffe9a8;padding:4px 10px;border-radius:20px;font-size:13px;font-weight:700}
+.hl{background:#fff3cd;border:2px solid #e6a800;border-radius:10px;padding:12px;font-weight:800;text-align:center}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{border:1px solid #ddd;padding:8px;text-align:left}</style></head>
+<body><header><img src="logo.png" onerror="this.style.display='none';document.getElementById('fallbackTitle').style.display='block'" alt="Top Sorvetes" style="max-width:280px;width:90%;height:auto"><p>Rua Guilherme Ceolin, 645 - Pinhais / PR</p><span class="badge">Produção • Hoje</span></header>
+<div id="home"><div class="card"><h2>Como começar?</h2>
+<button class="big green" onclick="show('calda')">OPÇÃO 1 • PRODUZIR CALDA<br><span style="font-size:14px;font-weight:400">Padrão: 3 caldas por dia • 225L cada</span></button><br><br>
+<button class="big blue" onclick="show('producao')">OPÇÃO 2 • INICIAR PRODUÇÃO<br><span style="font-size:14px;font-weight:400">Usar a calda que já está pronta</span></button><br><br>
+<button class="big" style="background:#ff8c00" onclick="caldaPronta()">CALDA PRONTA • JÁ TEM CALDA FEITA</button>
+<p class="small">Calda pronta: quando a calda já foi feita e não foi marcada. Não marca de novo.</p></div>
+<div class="card"><h2>Caldas prontas: <span id="caldasProntas">0</span> / 3</h2></div></div>
+<div id="calda" class="hidden"><div class="card"><button class="grey big" onclick="show('home')">← Voltar</button><h2>OPÇÃO 1 • PRODUZIR CALDA</h2>
+<h3>Lotes matéria-prima</h3>
+<label>Melocreme - Lote</label><input id="lMelocreme" placeholder="Lote Melocreme">
+<label>Kerrylac 800 - Lote</label><input id="lKerrylac" placeholder="Lote Kerrylac">
+<label>Açúcar - Lote</label><input id="lAcucar" placeholder="Lote Açúcar">
+<label>Gordura - Lote</label><input id="lGordura" placeholder="Lote Gordura">
+<label>Sherex - Lote</label><input id="lSherex" placeholder="Lote Sherex">
+<h3>Passos - Pasteurizadora - Calda 225L</h3><div id="passos"></div>
+<button class="big green" onclick="addCalda()">+ ADICIONAR CALDA</button></div></div>
+<div id="producao" class="hidden"><div class="card"><button class="grey big" onclick="show('home')">← Voltar</button><h2>OPÇÃO 2 • INICIAR PRODUÇÃO</h2>
+<p>Caldas prontas: <b id="cp2">0 / 3</b></p>
+<label>Sabor</label><select id="sabor"></select>
+<div class="row"><input id="novoSabor" placeholder="Novo sabor"><button class="green" onclick="addSabor()">+ ADICIONAR SABOR</button></div>
+<label>Embalagem</label><select id="emb"><option value="200ml">Pote 200ml - 50 potes = 1 caixa</option><option value="1L">Pote 1L - 8 potes = 1 caixa</option><option value="2L">Pote 2L 950g - 4 potes = 1 caixa</option><option value="5L">Caixa 5L - direto</option><option value="10L">Caixa 10L - direto</option></select>
+<button class="big blue" onclick="trocarSabor()">TROCAR SABOR</button><br><br>
+<button class="big green" onclick="addCaixa()">+1 CAIXA PRONTA</button>
+<p class="small">Só marca caixa fechada, uma por vez. Tablet fica do lado da máquina de fechar caixa.</p></div>
+<div class="card"><h2>Hoje - Caixas prontas</h2><div id="lista"></div><p id="total"><b>Total: 0 caixas</b></p>
+<button class="big green" onclick="exportExcel()">ENVIAR EXCEL • SALVAR RELATÓRIO DO DIA E ZERAR</button></div>
+<div class="card"><h2>Câmara Fria</h2><p><b>RETIRE AQUI ←</b> - Lado esquerdo, tira o mais antigo primeiro</p><p><b>→ COLOQUE O NOVO AQUI</b> - Lado direito, coloca o novo</p><p class="small">Local monitorado por CFTV</p></div>
+<div class="card"><h2>Validade e Lote</h2><p id="validade"></p><p class="small">Validade = produção + 1 ano. Lote = dia Juliano. Mostra validade primeiro, depois Lote.</p></div></div>
+<script>
+let passosData=["1 • Água 90L","2 • Ligar Pasteurizadora","3 • Melocreme 5kg","4 • Esperar 40°","5 • Kerrylac 50kg após 40°","6 • Adicionar 50kg de açúcar","7 • Gordura 5kg","8 • Açúcar 2kg + Sherex 1,650kg","9 • Completar ciclo até 73,8° e ESPERAR LIGAR COMPRESSOR para começar a refrigerar - Antes de adicionar a água","10 • Adicionar água até 225L para resfriar","11 • Esfriar até 45° → Maturadora até 4°"];
+let idx=0, caldas=0, prod={};
+function show(id){['home','calda','producao'].forEach(e=>document.getElementById(e).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');window.scrollTo(0,0)}
+function renderPassos(){let h='';passosData.forEach((p,i)=>{let is9=p.includes('73,8');h+='<div class="step '+(i<idx?'done':'')+'">'+(is9?'<div class="hl">⚠️ '+p+'</div>':p)+' <button style="float:right" onclick="nextPasso('+i+')">'+(i<idx?'FEITO ✓':'PRÓXIMO →')+'</button></div>'});document.getElementById('passos').innerHTML=h}
+function nextPasso(i){if(i!==idx)return;idx++;if(idx===passosData.length){caldas++;document.getElementById('caldasProntas').textContent=caldas;document.getElementById('cp2').textContent=caldas+' / 3';alert('Calda pronta!');idx=0;}renderPassos()}
+function addCalda(){alert('Nova calda adicionada.')}
+function caldaPronta(){caldas=Math.min(3,caldas+1);document.getElementById('caldasProntas').textContent=caldas;document.getElementById('cp2').textContent=caldas+' / 3';show('producao');}
+function trocarSabor(){alert('Sabor trocado. Escolha o novo sabor.')}
+function addCaixa(){let s=document.getElementById('sabor').value;let e=document.getElementById('emb').value;let k=s+' - '+e;prod[k]=(prod[k]||0)+1;renderLista()}
+function renderLista(){let h='';for(let k in prod){h+='<div class="step">'+k+' — '+prod[k]+' caixas <button onclick="desmarcar(\''+k+'\')">Desmarcar</button></div>'}document.getElementById('lista').innerHTML=h||'Nenhuma caixa ainda.';let t=Object.values(prod).reduce((a,b)=>a+b,0);document.getElementById('total').innerHTML='<b>Total: '+t+' caixas</b>';}
+function desmarcar(k){if(prod[k]>0)prod[k]--;if(prod[k]===0)delete prod[k];renderLista()}
+function juliano(){let now=new Date();let start=new Date(now.getFullYear(),0,0);let diff=now-start;return Math.floor(diff/86400000)}
+function exportExcel(){let now=new Date();let val=new Date(now);val.setFullYear(val.getFullYear()+1);let v=val.toLocaleDateString('pt-BR');let lote=juliano();let csv='Validade;Lote;Sabor;Embalagem;Caixas\n';for(let k in prod){csv+=v+';'+lote+';'+k+';'+prod[k]+'\n'}let a=document.createElement('a');a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);a.download='producao-top-'+now.toISOString().slice(0,10)+'.csv';a.click();prod={};renderLista();alert('Relatório salvo e zerado.')}
+let sabores=JSON.parse(localStorage.getItem('saboresTop')||'["Creme","Chocolate","Flocos","Morango","Leite Ninho","Açaí","Napolitano","Coco","Doce de Leite","Paçoca","Maracujá","Limão","Uva","Chiclete"]');
+function renderSabores(){let s=document.getElementById('sabor');s.innerHTML='';sabores.forEach(f=>{let o=document.createElement('option');o.textContent=f;s.appendChild(o)})}
+function addSabor(){let v=document.getElementById('novoSabor').value.trim();if(!v)return;if(!sabores.includes(v))sabores.push(v);localStorage.setItem('saboresTop',JSON.stringify(sabores));document.getElementById('novoSabor').value='';renderSabores()}
+let now2=new Date();let v2=new Date(now2);v2.setFullYear(v2.getFullYear()+1);document.getElementById('validade').innerHTML='<b>'+v2.toLocaleDateString('pt-BR')+'</b><br>Lote: '+juliano();
+renderPassos();renderLista();renderSabores();
+</script><script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{})}</script></body></html>
